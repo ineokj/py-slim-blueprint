@@ -112,12 +112,6 @@ typeCheckingMode = "basic"
 reportMissingImports = true
 reportMissingTypeStubs = false
 
-[tool.pyright.venvPath]
-".venv"
-
-[tool.pyright.venv]
-"venv"
-
 [tool.bandit]
 exclude = [".git", "__pycache__", ".venv", "venv", "build", "dist"]
 skips = ["B413", "B703", "B701"]
