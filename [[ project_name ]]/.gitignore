@@ -92,3 +92,10 @@ build/
 
 # MyPy
 .mypy_cache/
+
+# Sphinx docs
+docs/_build/
+docs/.doctrees/
+
+# Type checking
+.pyright/
