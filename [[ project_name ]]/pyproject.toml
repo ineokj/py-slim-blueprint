@@ -15,9 +15,9 @@ dev = [
     "bandit>=1.8.0",
     "pre-commit>=4.0.0",
     "pytest>=8.3.0",
-    "pytest-xdist>=3.6.0",
+    "pytest-xdist>=3.0.0",
     "pytest-cov>=6.0.0",
-    "pytest-rich>=3.0.0",
+    "pytest-rich>=0.2.0",
     "coverage[toml]>=7.0.0",
 ]
 mypy = ["mypy>=1.14.0"]
@@ -33,9 +33,9 @@ dev = [
     "bandit>=1.8.0",
     "pre-commit>=4.0.0",
     "pytest>=8.3.0",
-    "pytest-xdist>=3.6.0",
+    "pytest-xdist>=3.0.0",
     "pytest-cov>=6.0.0",
-    "pytest-rich>=3.0.0",
+    "pytest-rich>=0.2.0",
     "coverage[toml]>=7.0.0",
     "mypy>=1.14.0",
     "pyright>=1.14.0",
