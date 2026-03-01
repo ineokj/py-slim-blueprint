@@ -65,7 +65,7 @@
       }
     }
   },
-  "postCreateCommand": "sudo chown -R vscode:vscode /workspaces && uv venv /workspaces/.venv && uv sync --all-extras && uv tool install pre-commit && pre-commit install",
+  "postCreateCommand": "sudo chown -R vscode:vscode /workspaces && uv venv /workspaces/.venv --owner vscode && uv sync --all-extras && uv tool install pre-commit --owner vscode && pre-commit install",
   "remoteUser": "vscode",
   "userEnvProbe": "loginInteractiveShell"
 }
