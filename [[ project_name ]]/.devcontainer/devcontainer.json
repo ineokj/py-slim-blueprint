@@ -1,0 +1,71 @@
+{
+  "name": "[[ project_name ]]",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "target": "dev"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "[[ python_version ]]",
+      "installTools": true
+    },
+    "ghcr.io/va-h/devcontainers-features/uv:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "installOhMyZshConfig": true,
+      "configureZshAsDefaultShell": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    },
+    "ghcr.io/jsburckhardt/devcontainer-features/just:1": {
+      "version": "latest"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "usernamehw.errorlens",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.analysis.typeCheckingMode": "basic",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.codeActionsOnSave": {
+          "source.fixAll": "explicit",
+          "source.organizeImports": "explicit"
+        },
+        "ruff.lint.args": [
+          "--config=pyproject.toml"
+        ],
+        "ruff.format.args": [
+          "--config=pyproject.toml"
+        ],
+        "ruff.organizeImports.args": [
+          "--config=pyproject.toml"
+        ],
+        "mypy.configFile": "pyproject.toml",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.fontFamily": "MesloLGS NF",
+        "errorLens.enabled": true,
+        "errorLens.messageTemplate": "$${message} [$${source}]($${line}:$${column})",
+        "files.associations": {
+          "justfile": "just"
+        }
+      }
+    }
+  },
+  "postCreateCommand": "uv sync --all-extras && uv tool install pre-commit && pre-commit install",
+  "remoteUser": "vscode",
+  "workspaceFolder": "/workspaces/$${PROJECT_NAME}"
+}

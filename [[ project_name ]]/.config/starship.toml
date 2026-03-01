@@ -1,0 +1,58 @@
+$schema = "https://starship.rs/config-schema.json"
+
+format = "[┌─>>](bold green)[$directory$rust$python$nodejs](bold white)[ └─>>](bold green) "
+right_format = "[$character](bold green)"
+
+add_newline = false
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+read_only = "🔒 "
+read_only_style = "red"
+
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol = "[✗](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[python]
+symbol = "🐍"
+format = 'via [${symbol}${pyenv_prefix}(${version})]($style)'
+style = "cyan bold"
+
+[nodejs]
+symbol = "⬢"
+format = 'via [$symbol($version)]($style)'
+style = "green bold"
+
+[rust]
+symbol = "🦀"
+format = 'via [$symbol($version)]($style)'
+style = "red bold"
+
+[golang]
+symbol = "🐹"
+format = 'via [$symbol($version)]($style)'
+style = "cyan bold"
+
+[docker_context]
+symbol = "🐳 "
+format = 'via [$symbol($version )]($style)'
+
+[git_branch]
+symbol = "⎇ "
+format = 'on [$symbol$branch]($style) '
+style = "bold purple"
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "bold red"
+
+[cmd_duration]
+min_time = 500
+format = 'took [$duration]($style) '
+style = "bold yellow"
+
+[time]
+disabled = true

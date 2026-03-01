@@ -1,0 +1,29 @@
+# Atuin History Config
+# https://atuin.sh/docs/config
+
+max_size = 10000
+max_backups = 100
+
+deduplicate = true
+
+sync = "disabled"
+
+filter_mode = "host"
+
+show_preview = true
+
+style = "compact"
+
+max_preview_lines = 10
+
+# Disable inline search (use Ctrl+R)
+keymap_style = "vim"
+
+# Database path
+db_path = "~/.local/share/atuin/history.db"
+
+# History format (using literal braces - do not change)
+history_format = "{ command }"
+
+# Accepted sync servers (leave empty if not using sync)
+sync_servers = []

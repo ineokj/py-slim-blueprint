@@ -1,0 +1,40 @@
+_envops:
+    autoescape: false
+    block_end_string: "%]"
+    block_start_string: "[%"
+    comment_end_string: "#]"
+    comment_start_string: "[#"
+    keep_trailing_newline: true
+    variable_end_string: "]]"
+    variable_start_string: "[["
+
+_templates_suffix: ""
+
+project_name:
+    type: str
+    help: Name of the project (used for package name, directory)
+    default: my-project
+
+project_description:
+    type: str
+    help: Short description of the project
+    default: A short description of the project
+
+author_name:
+    type: str
+    help: Your name
+    default: Your Name
+
+author_email:
+    type: str
+    help: Your email address
+    default: your.email@example.com
+
+python_version:
+    type: str
+    help: Python version to use
+    default: "3.12"
+    choices: 
+        - "3.13"
+        - "3.12"
+        - "3.11"

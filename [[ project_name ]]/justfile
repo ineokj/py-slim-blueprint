@@ -1,0 +1,88 @@
+# Justfile - Common commands for development
+# https://just.systems/
+
+set shell := ["zsh", "-c"]
+set dotenv-load := true
+
+_default:
+    @just --list
+
+# Install dependencies
+sync:
+    uv sync --all-extras
+
+# Upgrade dependencies
+update:
+    uv upgrade --all-extras
+
+# Install pre-commit hooks
+install-hooks:
+    uv tool install pre-commit && pre-commit install
+
+# Run linters
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+
+# Fix linter issues
+fix:
+    uv run ruff check --fix .
+    uv run ruff format .
+
+# Type check
+typecheck:
+    uv run mypy .
+
+# Run tests with coverage
+test +args="":
+    uv run pytest {{args}}
+
+# Run tests in parallel
+test-parallel +args="":
+    uv run pytest -n auto {{args}}
+
+# Run tests without coverage (fast)
+test-fast +args="":
+    uv run pytest -v --no-cov {{args}}
+
+# Run all checks (lint, typecheck, test)
+check: lint typecheck test
+
+# Run all checks in parallel
+check-parallel: lint typecheck test-parallel
+
+# Build package
+build:
+    uv build
+
+# Publish package
+publish:
+    uv publish
+
+# Clean build artifacts
+clean:
+    rm -rf build/ dist/ *.egg-info
+    rm -rf .pytest_cache .mypy_cache .ruff_cache
+
+# Run the application
+run:
+    uv run [[ project_name ]]
+
+# Run with debug
+debug:
+    uv run [[ project_name ]] --verbose
+
+# Shell into devcontainer
+shell:
+    docker exec -it [[ project_name ]]-dev-1 zsh
+
+# Format all files
+format: fix
+
+# Audit security
+audit:
+    uv pip audit
+
+# Show dependencies tree
+deps:
+    uv tree
