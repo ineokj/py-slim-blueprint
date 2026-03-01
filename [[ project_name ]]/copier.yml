@@ -14,10 +14,6 @@ project_name:
     type: str
     help: Name of the project (used for package name, directory)
     default: my-project
-    validator: >-
-        {% if not (project_name | regex_search('^[a-z][a-z0-9-]*$')) %}
-        Project name must start with a letter, contain only lowercase letters, numbers, and hyphens
-        {% endif %}
 
 project_description:
     type: str
