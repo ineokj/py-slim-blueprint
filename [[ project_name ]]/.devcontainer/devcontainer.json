@@ -37,7 +37,7 @@
         "esbenp.prettier-vscode"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
         "python.analysis.typeCheckingMode": "basic",
         "editor.formatOnSave": true,
         "editor.defaultFormatter": "charliermarsh.ruff",
@@ -65,7 +65,7 @@
       }
     }
   },
-  "postCreateCommand": "sudo chown -R vscode:vscode /workspaces && uv sync --all-extras && uv tool install pre-commit && pre-commit install",
+  "postCreateCommand": "sudo chown -R vscode:vscode /workspaces && uv venv /workspaces/.venv && uv sync --all-extras && uv tool install pre-commit && pre-commit install",
   "remoteUser": "vscode",
   "userEnvProbe": "loginInteractiveShell"
 }
